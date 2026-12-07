@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace WeDevelop\AdminToolbar\Tests\Functional;
 
 use Page;
+use PHPUnit\Framework\Attributes\DataProvider;
 use SilverStripe\Admin\AdminRootController;
 use SilverStripe\Control\HTTPResponse;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Dev\FunctionalTest;
 use SilverStripe\Security\Member;
 use SilverStripe\Security\Permission;
+use SilverStripe\Security\SecurityToken;
 use WeDevelop\AdminToolbar\AdminToolbar;
 use WeDevelop\AdminToolbar\Button\FlushCacheButton;
 
@@ -169,6 +171,38 @@ final class ToolbarRenderTest extends FunctionalTest
         $this->assertStringNotContainsString('data-toggle-dialog="CMSMenu"', $body);
         $this->assertStringNotContainsString('font-icon-edit', $body);
         $this->assertStringContainsString('data-toggle-dialog="UserMenu"', $body);
+    }
+
+    /** @return iterable<string, array{non-empty-string, string}> */
+    public static function logoutOrigins(): iterable
+    {
+        yield 'published page' => ['logout-origin', ''];
+        yield 'home page' => ['home', ''];
+        yield 'draft view' => ['logout-origin', '?stage=Stage'];
+    }
+
+    #[DataProvider('logoutOrigins')]
+    public function testLoggingOutLandsOnThePublishedPage(string $urlSegment, string $query): void
+    {
+        $page = Page::create(['Title' => 'Published title', 'URLSegment' => $urlSegment]);
+        $page->write();
+        $page->publishRecursive();
+        $page->Title = 'Draft title';
+        $page->write();
+        SecurityToken::enable();
+        $this->logInAsMemberWith('ADMIN');
+        $body = $this->assertToolbarPresent($this->get($page->Link() . $query));
+        $this->assertSame(1, preg_match('/href="([^"]*Security\/logout[^"]*)"/', $body, $match));
+
+        $this->autoFollowRedirection = false;
+        $response = $this->get(html_entity_decode($match[1]));
+        for ($hops = 0; $hops < 5 && $response->getHeader('Location') !== null; $hops++) {
+            $response = $this->mainSession->followRedirection();
+        }
+
+        $this->assertToolbarAbsent($response);
+        $this->assertStringContainsString('Published title', (string) $response->getBody());
+        $this->assertStringNotContainsString('Draft title', (string) $response->getBody());
     }
 
     private function logInAsMemberWith(string $permission): int
