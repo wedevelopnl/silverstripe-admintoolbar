@@ -1,11 +1,14 @@
-# Toolbar specs: one published page (post-action) and one that is never published.
+# Toolbar specs: one published page and one that is never published.
 # All pages use the 'e2e-' URLSegment prefix.
 Page:
   e2e_published:
     Title: 'E2E Published'
     URLSegment: 'e2e-published'
     Content: '<p>Published content</p>'
+    Sort: 1
+    '@published': true
   e2e_draft:
     Title: 'E2E Draft'
     URLSegment: 'e2e-draft'
     Content: '<p>Draft content</p>'
+    Sort: 2

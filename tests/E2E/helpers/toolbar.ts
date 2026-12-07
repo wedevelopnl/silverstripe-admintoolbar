@@ -5,6 +5,11 @@ import {
   type Locator,
   type Page,
 } from '@playwright/test'
+import type { FixturePaths } from '@wedevelop/e2e'
+
+export const TOOLBAR_FIXTURE: FixturePaths = {
+  files: ['vendor/wedevelopnl/silverstripe-admintoolbar/tests/E2E/Fixture/ToolbarPage.yml'],
+}
 
 /** The toolbar root. It has no box of its own (its children are fixed); assert visibility on `[data-toolbar-panel]`. */
 export function toolbar(page: Page): Locator {

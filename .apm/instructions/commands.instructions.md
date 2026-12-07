@@ -23,7 +23,7 @@ Run with [Task](https://taskfile.dev) (`task <name>`); everything PHP runs in Do
 | `task test-js` | Vitest |
 | `task test-e2e` | Playwright against the running harness (Chromium locally; Firefox only with `CI` set) |
 | `task test-e2e-ui` | Playwright UI (interactive) |
-| `task seed-fixture` | Load an E2E fixture into the dev DB (`FIXTURE=<name>`, default `toolbar-page`) |
+| `task seed-fixture` | Load an E2E fixture into the dev DB (`FIXTURE=<file in tests/E2E/Fixture, no .yml>`, default `ToolbarPage`) |
 | `task coverage-js` | Vitest with coverage (statements 90, branches 85, functions 90, lines 90) |
 | `task mutate` | Infection (MSI ≥ 99) — maintainer-run; slow |
 | `task mutate-js` | Stryker (break 75) — maintainer-run; slow |

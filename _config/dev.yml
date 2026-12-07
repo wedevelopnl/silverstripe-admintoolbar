@@ -5,13 +5,8 @@ Only:
 ---
 # E2E fixtures for the Playwright suite, served by wedevelopnl/silverstripe-e2e
 # (dev-only endpoint; see that module before exposing anything). Export-ignored.
-WeDevelop\E2e\Fixtures\FixtureLoader:
-  purge_classes:
+# The Playwright setup resets before the suite, so no page a spec did not load
+# can shadow a fixture's URLSegment.
+WeDevelop\Fixtures\FixtureLoader:
+  reset_classes:
     - Page
-  fixture_page_classes:
-    - Page
-  fixtures:
-    toolbar-page:
-      path: 'wedevelopnl/silverstripe-admintoolbar:tests/E2E/Fixture/ToolbarPage.yml'
-      post_actions:
-        - { action: publish_recursive, class: Page, identifier: e2e_published }
