@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace WeDevelop\AdminToolbar\Menu;
 
+use SilverStripe\Control\Controller;
+use SilverStripe\Control\Director;
 use SilverStripe\Security\Member;
 use SilverStripe\Security\Security;
 use WeDevelop\AdminToolbar\Model\Menu;
@@ -23,6 +25,9 @@ class UserMenu extends Menu
 
     public function getLogoutLink(): string
     {
-        return Security::logout_url();
+        // Path only: a reading-mode query (?stage=Stage) would send the logged-out visitor back to the login form.
+        $backURL = Controller::join_links(Director::baseURL(), $this->getContext()->request->getURL());
+
+        return Controller::join_links(Security::logout_url(), '?' . http_build_query(['BackURL' => $backURL]));
     }
 }

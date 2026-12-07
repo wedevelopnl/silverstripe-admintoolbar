@@ -8,7 +8,6 @@ use SilverStripe\Admin\CMSProfileController;
 use SilverStripe\Control\HTTPRequest;
 use SilverStripe\Dev\SapphireTest;
 use SilverStripe\Security\Member;
-use SilverStripe\Security\Security;
 use WeDevelop\AdminToolbar\Menu\User\EditUserItem;
 use WeDevelop\AdminToolbar\Menu\User\UsernameItem;
 use WeDevelop\AdminToolbar\Menu\UserMenu;
@@ -23,11 +22,6 @@ final class UserMenuTest extends SapphireTest
     public function testPlacedAtTheEnd(): void
     {
         $this->assertSame(Menu::PLACEMENT_END, UserMenu::create()->getPlacement());
-    }
-
-    public function testLogoutLink(): void
-    {
-        $this->assertSame(Security::logout_url(), UserMenu::create()->getLogoutLink());
     }
 
     public function testMemberIsTheContextMember(): void

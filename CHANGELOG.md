@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Logging out from the toolbar returns to the current page instead of the login form. A page viewed as draft opens in its published version.
 - Opening a menu no longer draws a focus ring around its close button in Safari: the dialog itself takes focus, and the first Tab reaches the close button.
 - Toolbar buttons and toggles show a focus ring when reached by keyboard. Every toolbar control now shares one ring in the toolbar's primary colour.
 
