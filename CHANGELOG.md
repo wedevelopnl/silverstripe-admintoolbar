@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.0.0] - 2026-12-07
+
+The first stable release for Silverstripe 6. It has the same component API and config as 6.0.0-rc.1, plus the fixes below.
+
+### Upgrading
+
+- **From 6.0.0-rc.1:** change the constraint to `^6.0` and drop `@RC`. Nothing else changes.
+- **From 2.x:** follow the steps under 6.0.0-rc.1 below, but require `wedevelopnl/silverstripe-admintoolbar:^6.0`. No stability flag is needed.
+
 ### Fixed
 
 - Logging out from the toolbar returns to the current page instead of the login form. A page viewed as draft opens in its published version.
@@ -100,4 +109,6 @@ Members keep their collapsed/expanded state and their Queries/Timing toggles: th
 - GitHub Actions run static analysis, the PHP and JS suites and the frontend build. A pre-push hook runs the same QA gate locally.
 - The README documents installation, who sees the toolbar, and how a module adds or removes a component.
 
+[Unreleased]: https://github.com/wedevelopnl/silverstripe-admintoolbar/compare/6.0.0...6
+[6.0.0]: https://github.com/wedevelopnl/silverstripe-admintoolbar/compare/6.0.0-rc.1...6.0.0
 [6.0.0-rc.1]: https://github.com/wedevelopnl/silverstripe-admintoolbar/releases/tag/6.0.0-rc.1
