@@ -26,7 +26,7 @@ applyTo: "**/*"
 | `.docker/app/` | Harness composer.json + committed lock, PHPStan/PHPUnit/Rector/Infection configs |
 | `tests/Unit/`, `tests/Integration/`, `tests/Functional/` | PHPUnit suites `unit` (no DB), `integration` (DB fixtures), `functional` (HTTP) |
 | `tests/Fixture/` | `TestOnly` components for discovery tests |
-| `tests/E2E/{specs,helpers,Fixture}` | Playwright specs, helpers, YAML fixtures; fixtures registered in `_config/dev.yml` (`Only: environment: dev`, export-ignored) |
+| `tests/E2E/{specs,helpers,Fixture}` | Playwright specs, helpers, YAML fixtures in the silverstripe-fixtures format, loaded by `vendor/…` path (`TOOLBAR_FIXTURE`); `reset_classes` in `_config/dev.yml` (`Only: environment: dev`, export-ignored) |
 | `playwright.config.ts` | Base URL from `E2E_BASE_URL` or `.docker/.env`; setup project stores the admin session in `tests/E2E/.auth/` |
 
 - Permission `ADMIN_TOOLBAR` gates rendering; members can opt out via `DisableAdminToolbar`.

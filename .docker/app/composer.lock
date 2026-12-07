@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "93c23fbb57c6c4a53db6476099636e67",
+    "content-hash": "5e40d7efb5fb9d765cfac1b1733265d7",
     "packages": [
         {
             "name": "composer/ca-bundle",
@@ -6121,7 +6121,7 @@
             "dist": {
                 "type": "path",
                 "url": "/module",
-                "reference": "a5828c1abd0cbe83162ad78fd3c5cff3c923fab1"
+                "reference": "0d9275a812a648b023e8eab16f0a52ed73e318d7"
             },
             "require": {
                 "php": "^8.3",
@@ -6132,7 +6132,7 @@
                 "silverstripe/versioned": "^3.0"
             },
             "require-dev": {
-                "wedevelopnl/silverstripe-e2e": "0.2.0"
+                "wedevelopnl/silverstripe-e2e": "0.3.0"
             },
             "type": "silverstripe-vendormodule",
             "extra": {
@@ -10014,21 +10014,22 @@
         },
         {
             "name": "wedevelopnl/silverstripe-e2e",
-            "version": "0.2.0",
+            "version": "0.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wedevelopnl/silverstripe-e2e.git",
-                "reference": "4ea8ea832a6614682e6136124229f715ee2d627c"
+                "reference": "3a6a8db9353b9ddf79a342971caec59d1c7ad8e9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wedevelopnl/silverstripe-e2e/zipball/4ea8ea832a6614682e6136124229f715ee2d627c",
-                "reference": "4ea8ea832a6614682e6136124229f715ee2d627c",
+                "url": "https://api.github.com/repos/wedevelopnl/silverstripe-e2e/zipball/3a6a8db9353b9ddf79a342971caec59d1c7ad8e9",
+                "reference": "3a6a8db9353b9ddf79a342971caec59d1c7ad8e9",
                 "shasum": ""
             },
             "require": {
                 "php": "^8.3",
-                "silverstripe/framework": "^6"
+                "silverstripe/framework": "^6",
+                "wedevelopnl/silverstripe-fixtures": "^0.1.2"
             },
             "require-dev": {
                 "cambis/silverstan": "^2.1",
@@ -10042,7 +10043,7 @@
                 "wernerkrauss/silverstripe-rector": "^1.0"
             },
             "suggest": {
-                "silverstripe/htmleditor-tinymce": "Required only for the generate-tinymce-combined CI task; fixtures-only consumers do not need it (^1.1)."
+                "silverstripe/htmleditor-tinymce": "Required only for the generate-tinymce-combined CI task (^1.1)."
             },
             "type": "silverstripe-vendormodule",
             "extra": {
@@ -10075,9 +10076,72 @@
             ],
             "support": {
                 "issues": "https://github.com/wedevelopnl/silverstripe-e2e/issues",
-                "source": "https://github.com/wedevelopnl/silverstripe-e2e/tree/0.2.0"
+                "source": "https://github.com/wedevelopnl/silverstripe-e2e/tree/0.3.0"
             },
-            "time": "2026-08-20T07:16:24+00:00"
+            "time": "2026-11-27T15:18:50+00:00",
+            "published-time": "2026-11-27T15:19:14+00:00"
+        },
+        {
+            "name": "wedevelopnl/silverstripe-fixtures",
+            "version": "0.1.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/wedevelopnl/silverstripe-fixtures.git",
+                "reference": "147837125e455ae5d92a2b33261ba8e41f558294"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/wedevelopnl/silverstripe-fixtures/zipball/147837125e455ae5d92a2b33261ba8e41f558294",
+                "reference": "147837125e455ae5d92a2b33261ba8e41f558294",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.3",
+                "silverstripe/framework": "^6.0"
+            },
+            "require-dev": {
+                "cambis/silverstan": "^2.1",
+                "phpstan/extension-installer": "^1.4",
+                "phpstan/phpstan": "^2.1",
+                "phpstan/phpstan-deprecation-rules": "^2.0",
+                "phpunit/phpunit": "^12.0",
+                "tomasvotruba/class-leak": "^2.3",
+                "tomasvotruba/type-coverage": "^2.0",
+                "wernerkrauss/silverstripe-rector": "^1.0"
+            },
+            "suggest": {
+                "silverstripe/versioned": "Load records as published or draft-only with @published",
+                "tractorcow/silverstripe-fluent": "Load values per language with @locales"
+            },
+            "type": "silverstripe-vendormodule",
+            "autoload": {
+                "psr-4": {
+                    "WeDevelop\\Fixtures\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "WeDevelop",
+                    "email": "development@wedevelop.nl"
+                }
+            ],
+            "description": "Fast declarative test data loader for SilverStripe",
+            "homepage": "https://wedevelop.nl",
+            "keywords": [
+                "fixtures",
+                "silverstripe",
+                "testing"
+            ],
+            "support": {
+                "issues": "https://github.com/wedevelopnl/silverstripe-fixtures/issues",
+                "source": "https://github.com/wedevelopnl/silverstripe-fixtures/tree/0.1.2"
+            },
+            "time": "2026-11-27T13:05:38+00:00",
+            "published-time": "2026-11-27T13:06:00+00:00"
         },
         {
             "name": "wernerkrauss/silverstripe-rector",
@@ -10138,5 +10202,5 @@
     "platform-overrides": {
         "php": "8.3.0"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

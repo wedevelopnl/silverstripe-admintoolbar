@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test'
 import { createFixtureClient } from '@wedevelop/e2e'
-import { anonymousContext, toolbar } from '../helpers/toolbar'
+import { anonymousContext, TOOLBAR_FIXTURE, toolbar } from '../helpers/toolbar'
 
 const fixtures = createFixtureClient()
 
 const PAGE_URL = '/e2e-published'
 
 test.beforeEach(async ({ page }) => {
-  await fixtures.load(page.request, 'toolbar-page')
+  await fixtures.load(page.request, TOOLBAR_FIXTURE)
 })
 
 test('renders on a published page with the CMS version linking to the admin', async ({ page }) => {

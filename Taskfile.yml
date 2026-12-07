@@ -115,18 +115,18 @@ tasks:
       - npx playwright test --ui
 
   seed-fixture:
-    desc: Seed the dev database with an E2E fixture (override with FIXTURE=<name>; default toolbar-page)
-    # Hits the dev-only endpoint the Playwright suite uses. Loading purges every
-    # Page in the dev database first (FixtureLoader purge_classes). Fixture names are registered in _config/dev.yml. -k because
-    # the dev testbed serves a self-signed certificate.
+    desc: Seed the dev database with an E2E fixture (override with FIXTURE=<file in tests/E2E/Fixture, no .yml>; default ToolbarPage)
+    # Hits the dev-only endpoint the Playwright suite uses. Loading clears only
+    # what earlier loads put in. -k because the dev testbed serves a self-signed
+    # certificate.
     deps: [ensure-up]
     vars:
-      FIXTURE: '{{.FIXTURE | default "toolbar-page"}}'
+      FIXTURE: '{{.FIXTURE | default "ToolbarPage"}}'
     cmds:
       - 'echo "==> [seed] loading fixture: {{.FIXTURE}}"'
       - >-
         curl -sS -k --fail-with-body -X POST
-        -d "fixture={{.FIXTURE}}"
+        --data-urlencode "file[]=vendor/wedevelopnl/silverstripe-admintoolbar/tests/E2E/Fixture/{{.FIXTURE}}.yml"
         "https://localhost:$(grep WEB_PORT .docker/.env | cut -d= -f2)/dev/e2e-fixtures/load"
       - 'printf "\n\n==> [seed] done — open https://localhost:%s/\n\n" "$(grep WEB_PORT .docker/.env | cut -d= -f2)"'
 

@@ -1,20 +1,20 @@
 import { expect, type Page, test } from '@playwright/test'
-import { createFixtureClient, type FixtureLoadResponse } from '@wedevelop/e2e'
-import { anonymousContext, openMenu } from '../helpers/toolbar'
+import { createFixtureClient, type FixtureIds } from '@wedevelop/e2e'
+import { anonymousContext, openMenu, TOOLBAR_FIXTURE } from '../helpers/toolbar'
 
 const fixtures = createFixtureClient()
 
 const PUBLISHED_URL = '/e2e-published'
 const DRAFT_URL = '/e2e-draft'
 
-let fixture: FixtureLoadResponse
+let ids: FixtureIds
 
 test.beforeEach(async ({ page }) => {
-  fixture = await fixtures.load(page.request, 'toolbar-page')
+  ids = await fixtures.load(page.request, TOOLBAR_FIXTURE)
 })
 
 function pageId(identifier: string): number {
-  const id = fixture.fixtureMap.Page?.[identifier]
+  const id = ids[`Page.${identifier}`]
   expect(id).toBeDefined()
 
   return id ?? 0

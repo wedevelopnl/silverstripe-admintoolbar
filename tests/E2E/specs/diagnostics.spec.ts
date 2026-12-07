@@ -1,11 +1,11 @@
 import { expect, type Page, test } from '@playwright/test'
 import { createFixtureClient } from '@wedevelop/e2e'
-import { toolbar } from '../helpers/toolbar'
+import { TOOLBAR_FIXTURE, toolbar } from '../helpers/toolbar'
 
 const fixtures = createFixtureClient()
 
 test.beforeEach(async ({ page }) => {
-  await fixtures.load(page.request, 'toolbar-page')
+  await fixtures.load(page.request, TOOLBAR_FIXTURE)
   await page.goto('/e2e-published')
 })
 

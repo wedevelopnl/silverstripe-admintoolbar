@@ -29,7 +29,7 @@
 | `.docker/app/` | Harness composer.json + committed lock, PHPStan/PHPUnit/Rector/Infection configs |
 | `tests/Unit/`, `tests/Integration/`, `tests/Functional/` | PHPUnit suites `unit` (no DB), `integration` (DB fixtures), `functional` (HTTP) |
 | `tests/Fixture/` | `TestOnly` components for discovery tests |
-| `tests/E2E/{specs,helpers,Fixture}` | Playwright specs, helpers, YAML fixtures; fixtures registered in `_config/dev.yml` (`Only: environment: dev`, export-ignored) |
+| `tests/E2E/{specs,helpers,Fixture}` | Playwright specs, helpers, YAML fixtures in the silverstripe-fixtures format, loaded by `vendor/…` path (`TOOLBAR_FIXTURE`); `reset_classes` in `_config/dev.yml` (`Only: environment: dev`, export-ignored) |
 | `playwright.config.ts` | Base URL from `E2E_BASE_URL` or `.docker/.env`; setup project stores the admin session in `tests/E2E/.auth/` |
 
 - Permission `ADMIN_TOOLBAR` gates rendering; members can opt out via `DisableAdminToolbar`.
@@ -89,7 +89,7 @@ Run with [Task](https://taskfile.dev) (`task <name>`); everything PHP runs in Do
 | `task test-js` | Vitest |
 | `task test-e2e` | Playwright against the running harness (Chromium locally; Firefox only with `CI` set) |
 | `task test-e2e-ui` | Playwright UI (interactive) |
-| `task seed-fixture` | Load an E2E fixture into the dev DB (`FIXTURE=<name>`, default `toolbar-page`) |
+| `task seed-fixture` | Load an E2E fixture into the dev DB (`FIXTURE=<file in tests/E2E/Fixture, no .yml>`, default `ToolbarPage`) |
 | `task coverage-js` | Vitest with coverage (statements 90, branches 85, functions 90, lines 90) |
 | `task mutate` | Infection (MSI ≥ 99) — maintainer-run; slow |
 | `task mutate-js` | Stryker (break 75) — maintainer-run; slow |
@@ -144,7 +144,8 @@ Run with [Task](https://taskfile.dev) (`task <name>`); everything PHP runs in Do
 - **vendor-plugin cannot expose a path-repo module outside `/app`** (realpath breaks the relative path). `.docker/entrypoint.sh` symlinks `_resources/vendor/wedevelopnl/silverstripe-admintoolbar/client/dist` by hand.
 - **PHPUnit config schema path must be relative** (`../app/vendor/...`) — Infection prepends the config dir to it.
 - **Infection ignores only i18n-key concatenation** (`Concat`/`ConcatOperandRemoval` on `_t(self::class . '.KEY', …)` lines, `.docker/app/infection.json5`). Any other escape: delete the dead code, else kill it with a test, else suppress the narrowest scope with an inline equivalence proof.
-- **Loading an E2E fixture wipes every `Page` in the dev DB** (FixtureLoader `purge_classes`) — warn before seeding a DB you work in.
+- **The Playwright setup wipes every `Page` in the dev DB** (silverstripe-fixtures `reset_classes`, reset before the suite) — warn before running E2E against a DB you work in. `task seed-fixture` clears only earlier loads.
+- **Fixtures insert rows without `write()`** — state every value a record needs (`URLSegment`, `Sort`, `'@published': true`); no hook fills them.
 - **The `@wedevelop/e2e` client comes from a host-side `composer install`** (root `require-dev` `wedevelopnl/silverstripe-e2e`, aliased in `tests/E2E/tsconfig.json`), not from the container; `npm run typecheck` needs it too.
 - **Vitest is pinned to 4** — `@stryker-mutator/vitest-runner` 10.0.0 runs 0 tests per mutant under Vitest 5 (every mutant survives). Dependabot ignores the major; lift both once a runner release supports Vitest 5.
 - **`package.json` overrides `qs` under `typed-rest-client`** — Stryker 10.0.0 allows only `typed-rest-client ~2.3.0`, whose 2.3.1 pins `qs` 6.15.1 (GHSA-q8mj-m7cp-5q26). Drop the override once Stryker's range resolves a patched `qs`.
